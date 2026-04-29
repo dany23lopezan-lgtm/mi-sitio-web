@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TETRA-PET</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=DM+Sans&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:"DM Sans";
+    background: url("ita.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Barra superior */
+.top-bar{
+    background:#1B4D38;
+    color:white;
+    padding:10px;
+    text-align:center;
+    position:relative;
+}
+.top-close{
+    position:absolute;
+    right:10px;
+    cursor:pointer;
+}
+
+/* Navbar */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    padding:15px;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(8px);
+    border-bottom:2px solid #B7E4C7;
+}
+.nav-links{
+    display:flex;
+    gap:10px;
+    list-style:none;
+}
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+}
+
+/* Hero */
+.hero{
+    background:linear-gradient(135deg, rgba(45,106,79,0.8), rgba(27,79,114,0.8));
+    color:white;
+    padding:60px;
+    text-align:center;
+}
+.hero h1{
+    font-family:"Unbounded";
+    font-size:40px;
+}
+.hero span{
+    color:#B7E4C7;
+}
+
+/* Secciones */
+.sec-que{
+    padding:40px;
+    text-align:center;
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(6px);
+}
+.valores-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+.valor-card{
+    padding:20px;
+    border-radius:10px;
+    border:1px solid #B7E4C7;
+}
+
+/* Blog */
+.sec-blog{
+    padding:40px;
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(6px);
+}
+.blog-card{
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+#blog-notas{
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+/* Contacto */
+.sec-contacto{
+    padding:40px;
+    background: rgba(232,245,238,0.4);
+    backdrop-filter: blur(6px);
+}
+.contacto-form{
+    padding:20px;
+    border-radius:10px;
+}
+
+/* EFECTO VIDRIO PARA TARJETAS */
+.valor-card, .blog-card, #blog-notas, .contacto-form{
+    background: rgba(255,255,255,0.5);
+    backdrop-filter: blur(5px);
+}
+
+/* Footer */
+.footer{
+    background:#0D1F16;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar" id="topBar">
+♻️ Jornada este sábado
+<span class="top-close" onclick="topBar.style.display='none'">✕</span>
+</div>
+
+<nav class="navbar">
+<h3>TETRA-PET</h3>
+<ul class="nav-links">
+<li><a href="#">Inicio</a></li>
+<li><a href="#">Blog</a></li>
+<li><a href="#">Contacto</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<h1><span>TETRA-PET</span><br>Comunidad que Avanza</h1>
+<p>Reciclaje comunitario</p>
+<br>
+<p><strong>+300 kg</strong> | 800 familias | 5 puntos</p>
+</section>
+
+<section class="sec-que">
+<h2>¿Qué hacemos?</h2>
+<div class="valores-grid">
+
+<div class="valor-card">♻️ Recolectamos PET</div>
+<div class="valor-card">📦 Reciclamos Tetra Pak</div>
+<div class="valor-card">👨‍👩‍👧 Comunidad</div>
+<div class="valor-card">📊 Medimos impacto</div>
+<div class="valor-card">📚 Educamos</div>
+<div class="valor-card">🌱 Cuidamos el ambiente</div>
+
+</div>
+</section>
+
+<section class="sec-blog">
+<h2>Blog</h2>
+
+<div class="blog-card">
+<h3>Logramos 300 kg</h3>
+<p>Gran avance en reciclaje</p>
+</div>
+
+<div id="blog-notas">
+<h3>📝 Escribe tu nota</h3>
+
+<p id="contador-notas"></p>
+
+<input id="nota-titulo" placeholder="Título"><br><br>
+
+<select id="nota-categoria">
+<option>Aviso</option>
+<option>Reporte</option>
+<option>Propuesta</option>
+</select><br><br>
+
+<textarea id="nota-texto" placeholder="Escribe..." rows="4"></textarea><br><br>
+
+<button onclick="guardarNota()">Guardar</button>
+
+<div id="lista-notas"></div>
+</div>
+</section>
+
+<section class="sec-contacto">
+<h2>Contacto</h2>
+
+<div class="contacto-form">
+<input placeholder="Nombre"><br><br>
+<input placeholder="Correo"><br><br>
+<textarea placeholder="Mensaje"></textarea><br><br>
+<button onclick="alert('Enviado')">Enviar</button>
+</div>
+
+</section>
+
+<footer class="footer">
+<p>© 2026 TETRA-PET</p>
+</footer>
+
+<script>
+
+function guardarNota(){
+const titulo=document.getElementById("nota-titulo").value;
+const texto=document.getElementById("nota-texto").value;
+const categoria=document.getElementById("nota-categoria").value;
+
+if(!titulo || !texto){alert("Llena todo");return;}
+
+const notas=JSON.parse(localStorage.getItem("notas")||"[]");
+
+notas.unshift({
+titulo,texto,categoria,
+fecha:new Date().toLocaleDateString()
+});
+
+localStorage.setItem("notas",JSON.stringify(notas));
+
+document.getElementById("nota-titulo").value="";
+document.getElementById("nota-texto").value="";
+
+mostrarNotas();
+}
+
+function mostrarNotas(){
+const notas=JSON.parse(localStorage.getItem("notas")||"[]");
+const lista=document.getElementById("lista-notas");
+
+document.getElementById("contador-notas").innerText="Total: "+notas.length;
+
+lista.innerHTML=notas.map((n,i)=>`
+<div style="border:1px solid #B7E4C7;padding:10px;margin-top:10px;">
+<strong>${n.titulo}</strong> (${n.categoria})<br>
+${n.texto}<br>
+<small>${n.fecha}</small><br>
+<button onclick="borrarNota(${i})">Eliminar</button>
+</div>
+`).join("");
+}
+
+function borrarNota(i){
+const notas=JSON.parse(localStorage.getItem("notas"));
+notas.splice(i,1);
+localStorage.setItem("notas",JSON.stringify(notas));
+mostrarNotas();
+}
+
+window.onload=mostrarNotas;
+
+</script>
+
+</body>
+</html>
